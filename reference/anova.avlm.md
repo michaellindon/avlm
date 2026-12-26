@@ -36,7 +36,7 @@ anova(av(lm(mpg ~ wt + hp, data = mtcars), g = 1))
 #> Response: mpg
 #> Anytime-valid p-values (g = 1)
 #> 
-#>           Df Sum Sq Mean Sq F value    Pr(>F)    
+#>           Df Sum Sq Mean Sq F value    p value    
 #> wt         1 847.73  847.73 126.041 4.411e-10 ***
 #> hp         1  83.27   83.27  12.381   0.03364 *  
 #> Residuals 29 195.05    6.73                      

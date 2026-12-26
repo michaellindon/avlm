@@ -168,6 +168,8 @@ Convert a fitted `lm` or `aov` model into an anytime-valid one.
   : Covariance Matrix for Anytime-Valid lm (avlm) Objects
 - [`anova(`*`<avlm>`*`)`](https://michaellindon.github.io/avlm/reference/anova.avlm.md)
   : Anytime-Valid ANOVA Table for an avlm Object
+- [`print(`*`<anova.avlm>`*`)`](https://michaellindon.github.io/avlm/reference/print.anova.avlm.md)
+  : Print Method for Anytime-Valid ANOVA Tables
 - [`summary(`*`<avaov>`*`)`](https://michaellindon.github.io/avlm/reference/summary.avaov.md)
   : Summary Method for Anytime-Valid aov Objects
 - [`print(`*`<summary.avaov>`*`)`](https://michaellindon.github.io/avlm/reference/print.summary.avaov.md)

@@ -12,6 +12,10 @@
   multivariate `aov` fits (class `maov`) instead of printing
   per-response tables that
   [`confint()`](https://rdrr.io/r/stats/confint.html) could not use.
+- [`anova()`](https://rdrr.io/r/stats/anova.html) on an `avlm` object
+  prints its anytime-valid p-values under “p value” instead of
+  “Pr(\>F)”, as the summaries already do; they are not tail
+  probabilities. The column name in the returned table is unchanged.
 
 ### New Features
 
