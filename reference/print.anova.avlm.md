@@ -1,11 +1,10 @@
 # Print Method for Anytime-Valid ANOVA Tables
 
 Prints the table returned by
-[`anova.avlm`](https://michaellindon.github.io/avlm/reference/anova.avlm.md)
-with the p-value column headed "p value" rather than "Pr(\>F)", since an
-anytime-valid p-value is not a tail probability of the F distribution.
-The column is still named `Pr(>F)` in the object itself, as in
-[`summary.avaov`](https://michaellindon.github.io/avlm/reference/summary.avaov.md).
+[`anova.avlm`](https://michaellindon.github.io/avlm/reference/anova.avlm.md),
+formatting its `p value` column as p-values (with significance stars)
+the way [`anova`](https://rdrr.io/r/stats/anova.html) tables are
+printed.
 
 ## Usage
 

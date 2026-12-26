@@ -24,8 +24,9 @@ summary(object, ...)
 
 ## Value
 
-A summary object of class `summary.avaov` that includes the
-anytime-valid p-values.
+A summary object of class `summary.avaov`: a list holding one ANOVA
+table whose anytime-valid p-values are in the column `p value` (not
+`Pr(>F)`, since they are not tail probabilities of the F distribution).
 
 ## Examples
 

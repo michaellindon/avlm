@@ -41,13 +41,18 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="avlm-development-version">avlm (development version)<a class="anchor" aria-label="anchor" href="#avlm-development-version"></a></h2>
 <div class="section level3">
+<h3 id="breaking-changes-development-version">Breaking Changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
+<ul><li>The ANOVA table in <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> of an <code>avaov</code> object stores its anytime-valid p-values in a column named <code>p value</code> instead of <code>Pr(&gt;F)</code>, since they are not tail probabilities of the F distribution. Code reading <code>summary(fit)[[1]]$"Pr(&gt;F)"</code> must use <code>"p value"</code>; the old name now returns <code>NULL</code>. The printed output is unchanged.</li>
+</ul></div>
+<div class="section level3">
 <h3 id="bug-fixes-development-version">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
 <ul><li>
 <code><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint()</a></code> and <code><a href="https://rdrr.io/r/stats/vcov.html" class="external-link">vcov()</a></code> on an <code>avaov</code> object returned the fixed-sample intervals and covariance; <code>avaov</code> objects now also inherit from <code>avlm</code>, so both are anytime-valid.</li>
 <li>
 <code><a href="../reference/av.html">av()</a></code> rejects multivariate <code>aov</code> fits (class <code>maov</code>) instead of printing per-response tables that <code><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint()</a></code> could not use.</li>
 <li>
-<code><a href="https://rdrr.io/r/stats/anova.html" class="external-link">anova()</a></code> on an <code>avlm</code> object prints its anytime-valid p-values under “p value” instead of “Pr(&gt;F)”, as the summaries already do; they are not tail probabilities. The column name in the returned table is unchanged.</li>
+<code><a href="https://rdrr.io/r/stats/anova.html" class="external-link">anova()</a></code> ignored <code>vcov_estimator</code> and <code>cluster</code> and silently returned the classical table. It now gives sequential robust Wald tests: each term is tested in the model holding the terms up to it, with the heteroskedasticity- or cluster-robust covariance of that model and the same e-values as the joint test of <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code>. The table has <code>Df</code>, <code>Res.Df</code>, <code>F value</code> and <code>p value</code> columns; sums of squares are not shown.</li>
+<li>The p-value column of the <code><a href="https://rdrr.io/r/stats/anova.html" class="external-link">anova()</a></code> table on an <code>avlm</code> object is named <code>p value</code> instead of <code>Pr(&gt;F)</code>, and is printed under that name, as in the <code>avaov</code> summary.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="new-features-development-version">New Features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>

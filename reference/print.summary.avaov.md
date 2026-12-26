@@ -1,9 +1,9 @@
 # Print Method for summary.avaov Objects
 
-This method prints the summary of an `avaov` object. It captures the
-output from the default printing method, substitutes the header
-"Pr(\>F)" with "p value", and adds a note indicating that anytime-valid
-inference is used.
+This method prints the summary of an `avaov` object the way
+[`summary.aov`](https://rdrr.io/r/stats/summary.aov.html) tables are
+printed, with the p-values under "p value", and adds a note indicating
+that anytime-valid inference is used.
 
 ## Usage
 

@@ -2,6 +2,15 @@
 
 ## avlm (development version)
 
+### Breaking Changes
+
+- The ANOVA table in [`summary()`](https://rdrr.io/r/base/summary.html)
+  of an `avaov` object stores its anytime-valid p-values in a column
+  named `p value` instead of `Pr(>F)`, since they are not tail
+  probabilities of the F distribution. Code reading
+  `summary(fit)[[1]]$"Pr(>F)"` must use `"p value"`; the old name now
+  returns `NULL`. The printed output is unchanged.
+
 ### Bug Fixes
 
 - [`confint()`](https://rdrr.io/r/stats/confint.html) and
@@ -12,10 +21,18 @@
   multivariate `aov` fits (class `maov`) instead of printing
   per-response tables that
   [`confint()`](https://rdrr.io/r/stats/confint.html) could not use.
-- [`anova()`](https://rdrr.io/r/stats/anova.html) on an `avlm` object
-  prints its anytime-valid p-values under “p value” instead of
-  “Pr(\>F)”, as the summaries already do; they are not tail
-  probabilities. The column name in the returned table is unchanged.
+- [`anova()`](https://rdrr.io/r/stats/anova.html) ignored
+  `vcov_estimator` and `cluster` and silently returned the classical
+  table. It now gives sequential robust Wald tests: each term is tested
+  in the model holding the terms up to it, with the heteroskedasticity-
+  or cluster-robust covariance of that model and the same e-values as
+  the joint test of [`summary()`](https://rdrr.io/r/base/summary.html).
+  The table has `Df`, `Res.Df`, `F value` and `p value` columns; sums of
+  squares are not shown.
+- The p-value column of the
+  [`anova()`](https://rdrr.io/r/stats/anova.html) table on an `avlm`
+  object is named `p value` instead of `Pr(>F)`, and is printed under
+  that name, as in the `avaov` summary.
 
 ### New Features
 
