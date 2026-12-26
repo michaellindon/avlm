@@ -8,7 +8,7 @@ test_that("anytime-valid p-values are more conservative than standard p-values f
     
     av_fit <- av(std_fit, g = g_val)
     av_summary <- summary(av_fit)
-    av_pvals <- av_summary[[1]]$`Pr(>F)`[1]
+    av_pvals <- av_summary[[1]]$`p value`[1]
     
     # Check if the anytime-valid p-value is greater than or equal to the standard p-value
     expect_gte(av_pvals, std_pvals)

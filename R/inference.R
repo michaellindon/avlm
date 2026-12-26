@@ -49,16 +49,22 @@ av_vcov <- function(object, summ = NULL) {
     e <- e[keep] * sqrt(w[keep])
     if (!is.null(cluster_f)) cluster_f <- droplevels(cluster_f[keep])
   }
+  if (!is.null(cluster_f)) warn_few_clusters(nlevels(cluster_f), ncol(X))
+  c(list(coefficients = beta), sandwich_vcov(X, e, vcov_estimator, cluster_f))
+}
+
+# Sandwich covariance of the least-squares coefficients of a full-rank design X with
+# residuals e (both already scaled by sqrt(w) for weighted fits): CR1 if cluster_f is given,
+# otherwise the HC type in vcov_estimator. Also returns the nu and n the e-values use.
+sandwich_vcov <- function(X, e, vcov_estimator, cluster_f) {
+  n_obs <- nrow(X)
+  nu_obs <- n_obs - ncol(X)
   bread <- chol2inv(chol(crossprod(X)))
 
   if (!is.null(cluster_f)) {
     scores <- rowsum(X * e, cluster_f, reorder = FALSE)
     G <- nrow(scores)
     if (G < 2) stop("cluster must have at least 2 distinct levels among the fitted observations.")
-    if (G <= ncol(X)) {
-      warning("Only ", G, " clusters for ", ncol(X), " coefficients: the cluster-robust ",
-              "covariance is singular and the resulting inference is not meaningful.")
-    }
     V <- (G / (G - 1)) * (bread %*% crossprod(scores) %*% bread)
     nu <- G - 1
     n <- G
@@ -76,8 +82,30 @@ av_vcov <- function(object, summ = NULL) {
     type <- vcov_estimator
     G <- NULL
   }
-  dimnames(V) <- list(names(beta), names(beta))
-  list(coefficients = beta, vcov = V, nu = nu, n = n, type = type, G = G)
+  dimnames(V) <- list(colnames(X), colnames(X))
+  list(vcov = V, nu = nu, n = n, type = type, G = G)
+}
+
+warn_few_clusters <- function(G, k) {
+  if (G >= 2 && G <= k) {
+    warning("Only ", G, " clusters for ", k, " coefficients: the cluster-robust ",
+            "covariance is singular and the resulting inference is not meaningful.")
+  }
+}
+
+# Joint Wald test that the coefficients b, with covariance V, are zero. Returns the statistic
+# on the F scale (Q / d) and the anytime-valid p-value. `info` is the result of av_vcov() or
+# sandwich_vcov(). E = 1 (p-value 1) when V is singular, e.g. when there are no more clusters
+# than tested coefficients.
+av_wald_test <- function(b, V, info, g) {
+  d <- length(b)
+  if (is_singular_vcov(V)) {
+    return(list(f = NA_real_, p = 1))
+  }
+  Q <- as.numeric(crossprod(b, solve(V, b)))
+  f <- Q / d
+  log_E <- if (info$type == "CR1") log_E_CR(Q, d, info$n, g) else log_G_f(f, d, info$nu, info$n, g)
+  list(f = f, p = p_G_f(log_E))
 }
 
 #' Validate the Precision Parameter g

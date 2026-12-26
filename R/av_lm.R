@@ -118,20 +118,9 @@ summary.avlm <- function(object, ...) {
   if (d == 0) {
     summ$fstatistic <- NULL
   } else {
-    V <- info$vcov[tested, tested, drop = FALSE]
-    if (is_singular_vcov(V)) {
-      # E = 1 (p-value 1) when the covariance of the tested coefficients is singular,
-      # e.g. when there are no more clusters than tested coefficients.
-      f <- NA_real_
-      log_E <- 0
-    } else {
-      b <- beta[tested]
-      Q <- as.numeric(crossprod(b, solve(V, b)))
-      f <- Q / d
-      log_E <- if (info$type == "CR1") log_E_CR(Q, d, info$n, g) else log_G_f(f, d, info$nu, info$n, g)
-    }
-    summ$fstatistic <- c(value = f, numdf = d, dendf = info$nu)
-    attr(summ, "f_pvalue") <- p_G_f(log_E)
+    test <- av_wald_test(beta[tested], info$vcov[tested, tested, drop = FALSE], info, g)
+    summ$fstatistic <- c(value = test$f, numdf = d, dendf = info$nu)
+    attr(summ, "f_pvalue") <- test$p
   }
 
   attr(summ, "g") <- g

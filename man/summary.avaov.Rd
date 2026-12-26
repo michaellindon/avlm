@@ -12,7 +12,9 @@
 \item{...}{Additional arguments passed to or from other methods.}
 }
 \value{
-A summary object of class \code{summary.avaov} that includes the anytime-valid p-values.
+A summary object of class \code{summary.avaov}: a list holding one ANOVA table whose
+anytime-valid p-values are in the column \code{p value} (not \code{Pr(>F)}, since they are
+not tail probabilities of the F distribution).
 }
 \description{
 This method produces a summary for objects of class \code{avaov}. It first calls the
