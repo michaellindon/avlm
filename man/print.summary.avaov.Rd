@@ -24,7 +24,7 @@
 Invisibly returns the summary object.
 }
 \description{
-This method prints the summary of an \code{avaov} object. It captures the output
-from the default printing method, substitutes the header "Pr(>F)" with "p value", and adds
-a note indicating that anytime-valid inference is used.
+This method prints the summary of an \code{avaov} object the way
+\code{\link[stats]{summary.aov}} tables are printed, with the p-values under "p value", and
+adds a note indicating that anytime-valid inference is used.
 }

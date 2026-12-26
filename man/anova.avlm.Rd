@@ -12,13 +12,34 @@
 \item{...}{Must be empty.}
 }
 \value{
-An \code{anova} table with anytime-valid p-values.
+An \code{anova} table with anytime-valid p-values in the column \code{p value}.
 }
 \description{
-Computes the sequential (Type I) ANOVA table of \code{\link[stats]{anova.lm}} and replaces
-its p-values with anytime-valid ones, using the same e-values as \code{\link{summary.avaov}}.
-Comparing several models (\code{anova(fit1, fit2)}) is not supported.
+Computes a sequential (Type I) ANOVA table with anytime-valid p-values: each term is tested
+given the terms listed before it. Comparing several models (\code{anova(fit1, fit2)}) is not
+supported.
+}
+\details{
+With the classical covariance this is the table of \code{\link[stats]{anova.lm}} with its
+p-values replaced by anytime-valid ones, using the same e-values as
+\code{\link{summary.avaov}}.
+
+When the object was created with \code{vcov_estimator} or \code{cluster}, sums of squares are
+not used. Each row is instead the robust Wald test of that term's coefficients in the model
+holding the terms up to and including it, with the heteroskedasticity- or cluster-robust
+covariance of that model, as in the joint test of \code{\link{summary.avlm}} (Lindon et al.,
+2026, Section 5; Lindon, 2026). The table then has the columns \code{Df}, \code{Res.Df} (the
+denominator degrees of freedom: residual degrees of freedom of that model, or clusters minus
+one), \code{F value} (the Wald statistic divided by \code{Df}) and \code{p value}. A term whose
+robust covariance is singular gets p-value 1.
+
+The p-value column is named \code{p value} rather than \code{Pr(>F)}, since an anytime-valid
+p-value is not a tail probability of the F distribution.
 }
 \examples{
-anova(av(lm(mpg ~ wt + hp, data = mtcars), g = 1))
+fit <- lm(mpg ~ wt + hp, data = mtcars)
+anova(av(fit, g = 1))
+
+# Heteroskedasticity-robust Wald tests
+anova(av(fit, g = 1, vcov_estimator = "HC1"))
 }

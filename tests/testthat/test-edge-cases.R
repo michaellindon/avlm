@@ -97,7 +97,7 @@ test_that("ANOVA e-values use the number of observations as the sample size", {
   fit <- aov(Sepal.Length ~ Species - 1, data = iris)
   s <- summary(av(fit, g = 2))[[1]]
   f <- s$`F value`[1]
-  expect_equal(s$`Pr(>F)`[1], p_G_f(log_G_f(f, 3, 147, 150, 2)), tolerance = 1e-12)
+  expect_equal(s$`p value`[1], p_G_f(log_G_f(f, 3, 147, 150, 2)), tolerance = 1e-12)
 })
 
 test_that("the summary reports g", {

@@ -15,8 +15,6 @@
 Invisibly returns \code{x}.
 }
 \description{
-Prints the table returned by \code{\link{anova.avlm}} with the p-value column headed
-"p value" rather than "Pr(>F)", since an anytime-valid p-value is not a tail probability of
-the F distribution. The column is still named \code{Pr(>F)} in the object itself, as in
-\code{\link{summary.avaov}}.
+Prints the table returned by \code{\link{anova.avlm}}, formatting its \code{p value} column
+as p-values (with significance stars) the way \code{\link[stats]{anova}} tables are printed.
 }
