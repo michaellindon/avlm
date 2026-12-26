@@ -23,6 +23,7 @@ reference:
   - confint.avlm
   - vcov.avlm
   - anova.avlm
+  - print.anova.avlm
   - summary.avaov
   - print.summary.avaov
 - title: Tuning
