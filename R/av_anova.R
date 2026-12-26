@@ -96,7 +96,29 @@ anova.avlm <- function(object, ...) {
   tab <- NextMethod()
   attr(tab, "heading") <- c(attr(tab, "heading"),
                             paste0("Anytime-valid p-values (g = ", format(attr(object, "g")), ")\n"))
-  av_anova_pvalues(tab, object$df.residual, object$df.residual + object$rank, attr(object, "g"))
+  tab <- av_anova_pvalues(tab, object$df.residual, object$df.residual + object$rank, attr(object, "g"))
+  class(tab) <- c("anova.avlm", class(tab))
+  tab
+}
+
+#' Print Method for Anytime-Valid ANOVA Tables
+#'
+#' Prints the table returned by \code{\link{anova.avlm}} with the p-value column headed
+#' "p value" rather than "Pr(>F)", since an anytime-valid p-value is not a tail probability of
+#' the F distribution. The column is still named \code{Pr(>F)} in the object itself, as in
+#' \code{\link{summary.avaov}}.
+#'
+#' @param x An object returned by \code{anova.avlm}.
+#' @param ... Additional arguments passed to the default printing method.
+#'
+#' @return Invisibly returns \code{x}.
+#' @export
+print.anova.avlm <- function(x, ...) {
+  output <- capture.output({
+    NextMethod()
+  })
+  cat(gsub("Pr\\(>F\\)", "p value", output), sep = "\n")
+  invisible(x)
 }
 
 #' Print Method for summary.avaov Objects

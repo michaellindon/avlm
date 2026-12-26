@@ -19,6 +19,9 @@ test_that("anova() on an avlm object replaces the p-values with anytime-valid on
   expect_true(all(tab$`Pr(>F)`[1:2] >= classical$`Pr(>F)`[1:2]))
   expect_true(is.na(tab$`Pr(>F)`[3]))
   expect_output(print(tab), "Anytime-valid")
+  printed <- paste(capture.output(print(tab)), collapse = "\n")
+  expect_match(printed, "p value", fixed = TRUE)
+  expect_no_match(printed, "Pr(>F)", fixed = TRUE)
   expect_error(anova(av_fit, fit), "single model")
 })
 
